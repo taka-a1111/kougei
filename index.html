@@ -3,710 +3,265 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>水上工芸 | 職人の技が宿る、上質な家具</title>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Shippori+Mincho:wght@400;600&display=swap" rel="stylesheet">
+<title>水上工芸 | 内装施工のプロフェッショナル集団</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Serif+JP:wght@300;400;500&family=Cormorant+Garamond:wght@300;400&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
 :root{
-  --off-white:#F8F6F3;
   --white:#FFFFFF;
-  --stone:#EDE8E1;
-  --stone-dark:#D4CCBF;
-  --taupe:#9E9189;
-  --brown:#5C4B3A;
-  --brown-light:#7A6554;
-  --charcoal:#2A2522;
-  --text-dark:#1E1A17;
-  --text-mid:#7A7068;
-  --text-light:#AEA69C;
+  --off-white:#F7F5F2;
+  --light-gray:#EEEBE6;
+  --mid-gray:#D5CFC6;
+  --taupe:#B5ADA3;
+  --gray-text:#999490;
+  --text-dark:#333028;
+  --text-mid:#6B6760;
+  --text-light:#A09C97;
   --accent:#9E8A76;
+  --hero-bg:#B8AFA4;
 }
 html{scroll-behavior:smooth;}
 body{font-family:'Noto Sans JP',sans-serif;background:var(--white);color:var(--text-dark);overflow-x:hidden;line-height:1.8;font-weight:300;}
 
 /* ======== HEADER ======== */
 .header{
-  position:fixed;top:0;left:0;right:0;z-index:100;
+  position:sticky;top:0;z-index:100;
+  background:var(--white);
+  border-bottom:1px solid var(--light-gray);
   display:flex;align-items:center;justify-content:space-between;
-  padding:28px 60px;
-  transition:background .5s,padding .4s,border-color .5s;
-  border-bottom:1px solid transparent;
+  padding:0 60px;height:64px;
 }
-.header.scrolled{
-  background:rgba(248,246,243,.97);
-  backdrop-filter:blur(12px);
-  padding:18px 60px;
-  border-bottom-color:rgba(158,145,137,.2);
-}
-.logo{
-  font-family:'Cormorant Garamond',serif;
-  font-size:20px;letter-spacing:.2em;font-weight:400;
-  color:var(--white);text-decoration:none;
-  transition:color .4s;
-}
-.header.scrolled .logo{color:var(--charcoal);}
-.nav{display:flex;align-items:center;gap:40px;}
-.nav a{
-  font-size:12px;letter-spacing:.18em;
-  color:rgba(255,255,255,.8);text-decoration:none;
-  font-weight:400;transition:color .3s;
-  text-transform:uppercase;
-}
-.header.scrolled .nav a{color:var(--text-mid);}
-.nav a:hover{color:rgba(255,255,255,1);}
-.header.scrolled .nav a:hover{color:var(--charcoal);}
-.nav-cta{
-  border:1px solid rgba(255,255,255,.5)!important;
-  padding:9px 22px!important;
-  transition:background .3s,border-color .3s,color .3s!important;
-}
-.nav-cta:hover{background:rgba(255,255,255,.12)!important;}
-.header.scrolled .nav-cta{border-color:var(--stone-dark)!important;}
-.header.scrolled .nav-cta:hover{background:var(--stone)!important;}
-
-/* hamburger (mobile) */
-.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px;}
-.hamburger span{width:24px;height:1px;background:var(--white);display:block;transition:.3s;}
-.header.scrolled .hamburger span{background:var(--charcoal);}
+.logo-wrap{display:flex;flex-direction:column;line-height:1;}
+.logo-ja{font-family:'Noto Serif JP',serif;font-size:18px;font-weight:400;color:var(--text-dark);letter-spacing:.1em;}
+.logo-en{font-size:9px;letter-spacing:.22em;color:var(--text-light);margin-top:4px;text-transform:uppercase;}
+.nav{display:flex;gap:36px;align-items:center;}
+.nav a{font-size:13px;letter-spacing:.06em;color:var(--text-mid);text-decoration:none;transition:color .25s;}
+.nav a:hover{color:var(--text-dark);}
 
 /* ======== HERO ======== */
 .hero{
-  position:relative;height:100vh;min-height:700px;
-  display:flex;align-items:flex-end;
-  overflow:hidden;
+  position:relative;
+  background:var(--hero-bg);
+  height:520px;
+  display:flex;align-items:center;justify-content:center;
 }
-.hero-bg{
-  position:absolute;inset:0;
-  background:linear-gradient(160deg,#3a3028 0%,#2a2218 40%,#4a3d32 70%,#1e1a14 100%);
-}
-/* 光の筋 */
-.hero-light{
-  position:absolute;inset:0;
-  background:
-    linear-gradient(75deg,transparent 45%,rgba(210,195,175,.06) 50%,transparent 55%),
-    linear-gradient(75deg,transparent 55%,rgba(210,195,175,.04) 60%,transparent 65%);
-}
-.hero-grain{
-  position:absolute;inset:0;opacity:.03;
-  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  background-size:200px;
-}
-.hero-content{
-  position:relative;z-index:2;
-  padding:0 60px 80px;
-  max-width:820px;
-}
-.hero-eyebrow{
-  font-family:'Cormorant Garamond',serif;
-  font-size:11px;letter-spacing:.4em;
-  color:rgba(255,255,255,.5);
-  margin-bottom:24px;display:block;text-transform:uppercase;
-}
+.hero-inner{text-align:center;}
 .hero-title{
-  font-family:'Cormorant Garamond',serif;
-  font-size:clamp(48px,7vw,88px);
-  font-weight:300;color:var(--white);
-  line-height:1.1;letter-spacing:.03em;
-  margin-bottom:10px;
+  font-family:'Noto Serif JP',serif;
+  font-size:clamp(28px,4vw,42px);font-weight:400;
+  color:var(--text-dark);letter-spacing:.18em;margin-bottom:20px;
 }
-.hero-title-ja{
-  font-family:'Shippori Mincho',serif;
-  font-size:clamp(18px,2.5vw,26px);
-  font-weight:400;color:rgba(255,255,255,.65);
-  letter-spacing:.18em;display:block;
-  margin-top:16px;margin-bottom:36px;
+.hero-sub{font-size:14px;color:var(--text-mid);letter-spacing:.15em;font-weight:300;}
+.hero-note{
+  position:absolute;bottom:16px;right:16px;
+  font-size:11px;color:rgba(255,255,255,.75);
+  background:rgba(0,0,0,.18);padding:5px 12px;letter-spacing:.06em;
 }
-.hero-desc{
-  font-size:13px;color:rgba(255,255,255,.55);
-  line-height:2.1;letter-spacing:.06em;
-  max-width:480px;margin-bottom:50px;
-}
-.hero-actions{display:flex;gap:20px;align-items:center;}
-.btn-main{
-  display:inline-block;
-  background:var(--accent);color:var(--white);
-  padding:15px 44px;border-radius:0;
-  text-decoration:none;font-size:12px;
-  letter-spacing:.2em;text-transform:uppercase;
-  transition:background .3s,transform .2s;
-}
-.btn-main:hover{background:var(--brown);transform:translateY(-2px);}
-.btn-text{
-  display:inline-flex;align-items:center;gap:10px;
-  font-size:12px;letter-spacing:.15em;text-transform:uppercase;
-  color:rgba(255,255,255,.6);text-decoration:none;
-  transition:color .3s;
-}
-.btn-text::after{content:'';width:30px;height:1px;background:currentColor;transition:width .3s;}
-.btn-text:hover{color:rgba(255,255,255,.9);}
-.btn-text:hover::after{width:50px;}
-
-.hero-scroll-indicator{
-  position:absolute;right:60px;bottom:60px;z-index:2;
-  display:flex;flex-direction:column;align-items:center;gap:10px;
-  font-size:9px;letter-spacing:.3em;text-transform:uppercase;
-  color:rgba(255,255,255,.35);
-  animation:floatScroll 2.5s ease-in-out infinite;
-}
-.scroll-bar{width:1px;height:50px;background:linear-gradient(to bottom,rgba(255,255,255,.5),transparent);}
-@keyframes floatScroll{0%,100%{transform:translateY(0);}50%{transform:translateY(10px);}}
 
 /* ======== COMMON ======== */
-.container{max-width:1160px;margin:0 auto;padding:0 60px;}
-section{padding:120px 0;}
-.sec-label{
-  font-family:'Cormorant Garamond',serif;
-  font-size:11px;letter-spacing:.35em;text-transform:uppercase;
-  color:var(--accent);display:block;margin-bottom:16px;
-}
-.sec-title{
-  font-family:'Cormorant Garamond',serif;
-  font-size:clamp(32px,4vw,50px);font-weight:300;
-  color:var(--text-dark);letter-spacing:.04em;
-  line-height:1.25;margin-bottom:24px;
-}
-.sec-title-ja{
-  font-family:'Shippori Mincho',serif;
-  font-size:clamp(20px,2.5vw,28px);
-  letter-spacing:.15em;color:var(--text-dark);
-  margin-bottom:20px;
-}
-.sec-body{
-  font-size:14px;color:var(--text-mid);
-  line-height:2.2;font-weight:300;max-width:520px;
-}
-.reveal{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s ease;}
+.container{max-width:1000px;margin:0 auto;padding:0 40px;}
+section{padding:100px 0;}
+.sec-label{font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--taupe);display:block;text-align:center;margin-bottom:14px;}
+.sec-title{font-family:'Noto Serif JP',serif;font-size:clamp(22px,3vw,30px);font-weight:400;color:var(--text-dark);letter-spacing:.12em;text-align:center;margin-bottom:60px;}
+
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease;}
 .reveal.visible{opacity:1;transform:none;}
-.reveal-left{opacity:0;transform:translateX(-30px);transition:opacity .8s ease,transform .8s ease;}
-.reveal-left.visible{opacity:1;transform:none;}
-.reveal-right{opacity:0;transform:translateX(30px);transition:opacity .8s ease,transform .8s ease;}
-.reveal-right.visible{opacity:1;transform:none;}
-.d1{transition-delay:.1s;}.d2{transition-delay:.2s;}.d3{transition-delay:.3s;}.d4{transition-delay:.4s;}
+.d1{transition-delay:.1s;}.d2{transition-delay:.2s;}.d3{transition-delay:.3s;}
 
-/* ======== ABOUT ======== */
-.about{background:var(--off-white);}
-.about-inner{display:grid;grid-template-columns:1fr 1fr;gap:100px;align-items:center;}
-.about-img-wrap{position:relative;}
-.about-img-main{
-  width:100%;aspect-ratio:3/4;
-  background:linear-gradient(155deg,#5c4b3a 0%,#3a2e22 40%,#6b5544 70%,#2a201a 100%);
-  position:relative;overflow:hidden;
-}
-.about-img-main::before{
-  content:'MIZUKAMI KOGEI';
-  position:absolute;bottom:30px;right:30px;
-  font-family:'Cormorant Garamond',serif;
-  font-size:10px;letter-spacing:.3em;
-  color:rgba(255,255,255,.25);writing-mode:vertical-rl;
-}
-.about-img-sub{
-  position:absolute;width:55%;aspect-ratio:1;
-  background:linear-gradient(135deg,#9e8a76 0%,#7a6554 100%);
-  bottom:-40px;right:-40px;
-  border:8px solid var(--off-white);
-}
-.about-num{
-  display:flex;gap:40px;margin-top:48px;
-}
-.about-num-item{text-align:left;}
-.about-num-val{
-  font-family:'Cormorant Garamond',serif;
-  font-size:48px;font-weight:300;
-  color:var(--text-dark);letter-spacing:-.02em;line-height:1;
-}
-.about-num-unit{font-size:14px;color:var(--accent);letter-spacing:.1em;}
-.about-num-label{font-size:12px;color:var(--text-light);letter-spacing:.08em;margin-top:6px;}
+/* ======== PHILOSOPHY ======== */
+.philosophy{background:var(--off-white);}
+.philosophy-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+.phil-card{background:var(--white);padding:50px 32px 44px;display:flex;flex-direction:column;align-items:center;text-align:center;}
+.phil-icon{width:64px;height:64px;border-radius:50%;background:var(--light-gray);display:flex;align-items:center;justify-content:center;margin-bottom:22px;font-size:10px;color:var(--taupe);letter-spacing:.05em;}
+.phil-en{font-size:10px;letter-spacing:.25em;color:var(--taupe);text-transform:uppercase;margin-bottom:10px;}
+.phil-title{font-family:'Noto Serif JP',serif;font-size:18px;font-weight:400;color:var(--text-dark);letter-spacing:.12em;margin-bottom:16px;}
+.phil-body{font-size:13px;color:var(--text-mid);line-height:2;font-weight:300;}
 
-/* ======== WORKS ======== */
-.works{background:var(--white);}
-.works-head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:70px;}
-.works-grid{
-  display:grid;grid-template-columns:repeat(12,1fr);
-  grid-template-rows:auto auto;gap:16px;
-}
-.work-item{overflow:hidden;position:relative;cursor:pointer;}
-.work-item:nth-child(1){grid-column:1/7;grid-row:1/2;}
-.work-item:nth-child(2){grid-column:7/13;grid-row:1/2;}
-.work-item:nth-child(3){grid-column:1/5;grid-row:2/3;}
-.work-item:nth-child(4){grid-column:5/9;grid-row:2/3;}
-.work-item:nth-child(5){grid-column:9/13;grid-row:2/3;}
+/* ======== COMMITMENT ======== */
+.commitment{background:var(--white);}
+.commitment-inner{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;}
+.commit-img{width:100%;aspect-ratio:4/3;background:var(--light-gray);display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--taupe);letter-spacing:.08em;}
+.commit-sub{font-size:10px;letter-spacing:.25em;color:var(--taupe);text-transform:uppercase;display:block;margin-bottom:16px;}
+.commit-h{font-family:'Noto Serif JP',serif;font-size:20px;font-weight:400;letter-spacing:.1em;color:var(--text-dark);margin-bottom:24px;}
+.commit-p{font-size:14px;color:var(--text-mid);line-height:2.2;font-weight:300;}
+.commit-p+.commit-p{margin-top:16px;}
 
-.work-img{
-  width:100%;aspect-ratio:4/3;
-  position:relative;overflow:hidden;
-  transition:transform .6s ease;
-}
-.work-item:hover .work-img{transform:scale(1.04);}
-.work-item:nth-child(1) .work-img,.work-item:nth-child(2) .work-img{aspect-ratio:3/2;}
+/* ======== PEOPLE ======== */
+.people{background:var(--off-white);}
+.people-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+.people-img{width:100%;aspect-ratio:1;background:var(--light-gray);display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--taupe);letter-spacing:.08em;margin-bottom:18px;}
+.people-meta{font-size:11px;color:var(--taupe);letter-spacing:.06em;margin-bottom:6px;}
+.people-name{font-family:'Noto Serif JP',serif;font-size:18px;font-weight:400;color:var(--text-dark);letter-spacing:.1em;margin-bottom:10px;}
+.people-body{font-size:13px;color:var(--text-mid);line-height:2;font-weight:300;}
 
-.wi-1{background:linear-gradient(135deg,#5c4b3a 0%,#3d3028 50%,#7a6554 100%);}
-.wi-2{background:linear-gradient(145deg,#9e8a76 0%,#7a6554 40%,#5c4b3a 100%);}
-.wi-3{background:linear-gradient(160deg,#4a3d32 0%,#6b5544 100%);}
-.wi-4{background:linear-gradient(135deg,#6b5544 0%,#9e8a76 100%);}
-.wi-5{background:linear-gradient(155deg,#3a2e22 0%,#5c4b3a 100%);}
-
-.work-img-label{
-  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
-  font-family:'Cormorant Garamond',serif;font-size:13px;
-  color:rgba(255,255,255,.4);letter-spacing:.2em;
-}
-.work-overlay{
-  position:absolute;inset:0;background:rgba(30,26,23,0);
-  display:flex;flex-direction:column;justify-content:flex-end;
-  padding:24px;
-  transition:background .4s;
-}
-.work-item:hover .work-overlay{background:rgba(30,26,23,.65);}
-.work-info{opacity:0;transform:translateY(10px);transition:.4s;}
-.work-item:hover .work-info{opacity:1;transform:none;}
-.work-cat{font-size:10px;letter-spacing:.2em;color:var(--stone-dark);text-transform:uppercase;margin-bottom:4px;}
-.work-name{font-family:'Shippori Mincho',serif;font-size:16px;color:#fff;letter-spacing:.1em;}
-
-.view-all-link{
-  font-size:12px;letter-spacing:.2em;text-transform:uppercase;
-  color:var(--text-mid);text-decoration:none;
-  display:inline-flex;align-items:center;gap:12px;
-  transition:color .3s;
-}
-.view-all-link::after{content:'';width:40px;height:1px;background:currentColor;transition:width .3s;}
-.view-all-link:hover{color:var(--charcoal);}
-.view-all-link:hover::after{width:60px;}
-
-/* ======== FEATURES ======== */
-.features{background:var(--charcoal);}
-.features-head{text-align:center;margin-bottom:90px;}
-.features .sec-label{color:rgba(210,190,165,.5);}
-.features .sec-title{color:var(--white);}
-.features-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(255,255,255,.06);}
-.feature-item{
-  padding:60px 50px;background:var(--charcoal);
-  transition:background .4s;
-}
-.feature-item:hover{background:#322b25;}
-.feature-num{
-  font-family:'Cormorant Garamond',serif;
-  font-size:48px;font-weight:300;
-  color:rgba(158,138,118,.25);letter-spacing:-.02em;
-  line-height:1;margin-bottom:32px;
-}
-.feature-icon{
-  width:40px;height:40px;color:var(--accent);
-  margin-bottom:24px;
-}
-.feature-title{
-  font-family:'Shippori Mincho',serif;
-  font-size:18px;color:var(--white);
-  letter-spacing:.12em;margin-bottom:16px;
-}
-.feature-body{font-size:13px;color:rgba(255,255,255,.45);line-height:2.1;font-weight:300;}
-
-/* ======== PROCESS ======== */
-.process{background:var(--off-white);}
-.process-head{margin-bottom:80px;}
-.process-list{
-  display:grid;grid-template-columns:repeat(4,1fr);
-  position:relative;gap:0;
-}
-.process-list::before{
-  content:'';position:absolute;
-  top:28px;left:28px;right:28px;height:1px;
-  background:var(--stone-dark);z-index:0;
-}
-.process-item{padding:0 24px;position:relative;z-index:1;}
-.process-circle{
-  width:56px;height:56px;border-radius:50%;
-  border:1px solid var(--stone-dark);
-  background:var(--off-white);
-  display:flex;align-items:center;justify-content:center;
-  margin-bottom:28px;
-  font-family:'Cormorant Garamond',serif;
-  font-size:16px;font-weight:400;color:var(--accent);letter-spacing:.1em;
-}
-.process-title{
-  font-family:'Shippori Mincho',serif;
-  font-size:16px;letter-spacing:.1em;
-  color:var(--text-dark);margin-bottom:12px;
-}
-.process-body{font-size:13px;color:var(--text-mid);line-height:2;font-weight:300;}
-
-/* ======== TESTIMONIAL ======== */
-.testimonial{
-  background:var(--white);
-  border-top:1px solid var(--stone);
-}
-.testimonial-inner{
-  display:grid;grid-template-columns:1fr 2fr;gap:100px;align-items:start;
-}
-.testimonial-list{display:flex;flex-direction:column;gap:40px;}
-.testimonial-item{
-  padding:40px;background:var(--off-white);
-  border-left:2px solid var(--stone-dark);
-  transition:border-color .3s;
-}
-.testimonial-item:hover{border-left-color:var(--accent);}
-.testimonial-quote{
-  font-family:'Shippori Mincho',serif;
-  font-size:15px;color:var(--text-dark);
-  line-height:2;margin-bottom:20px;letter-spacing:.06em;
-}
-.testimonial-meta{font-size:12px;color:var(--text-light);letter-spacing:.08em;}
-
-/* ======== CONTACT ======== */
-.contact{background:var(--stone);}
-.contact-inner{display:grid;grid-template-columns:1fr 1fr;gap:100px;align-items:start;}
-.contact-desc{font-size:13px;color:var(--text-mid);line-height:2.2;margin-bottom:40px;font-weight:300;}
-.contact-info-item{
-  display:flex;gap:20px;align-items:flex-start;
-  padding:20px 0;border-bottom:1px solid var(--stone-dark);
-}
-.contact-info-icon{width:20px;height:20px;flex-shrink:0;color:var(--accent);margin-top:2px;}
-.contact-info-label{font-size:11px;letter-spacing:.1em;color:var(--taupe);margin-bottom:3px;}
-.contact-info-val{font-size:14px;color:var(--text-dark);}
-.contact-form{background:var(--white);padding:50px;}
-.form-field{margin-bottom:24px;}
-.form-field label{
-  display:block;font-size:11px;letter-spacing:.15em;
-  color:var(--text-mid);margin-bottom:10px;text-transform:uppercase;
-}
-.form-field input,
-.form-field select,
-.form-field textarea{
-  width:100%;border:none;border-bottom:1px solid var(--stone-dark);
-  background:transparent;padding:12px 0;
-  font-family:inherit;font-size:14px;color:var(--text-dark);
-  outline:none;transition:border-color .3s;font-weight:300;
-}
-.form-field input:focus,
-.form-field select:focus,
-.form-field textarea:focus{border-bottom-color:var(--accent);}
-.form-field textarea{height:100px;resize:none;}
-.form-submit{
-  width:100%;border:none;background:var(--charcoal);
-  color:var(--white);padding:18px;
-  font-family:inherit;font-size:12px;
-  letter-spacing:.25em;text-transform:uppercase;
-  cursor:pointer;font-weight:400;
-  transition:background .3s;margin-top:16px;
-}
-.form-submit:hover{background:var(--brown);}
+/* ======== SERVICE ======== */
+.service{background:var(--white);}
+.service-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+.service-card{background:var(--off-white);padding:50px 28px 44px;display:flex;flex-direction:column;align-items:center;text-align:center;transition:background .3s;}
+.service-card:hover{background:var(--light-gray);}
+.service-icon{width:60px;height:60px;border-radius:50%;background:var(--white);display:flex;align-items:center;justify-content:center;margin-bottom:22px;font-size:10px;color:var(--taupe);letter-spacing:.05em;}
+.service-title{font-family:'Noto Serif JP',serif;font-size:17px;font-weight:400;color:var(--text-dark);letter-spacing:.1em;margin-bottom:14px;}
+.service-body{font-size:13px;color:var(--text-mid);line-height:2;font-weight:300;}
 
 /* ======== NEWS ======== */
 .news{background:var(--off-white);}
-.news-head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:50px;}
-.news-list{border-top:1px solid var(--stone-dark);}
-.news-item{
-  display:flex;align-items:baseline;gap:40px;
-  padding:24px 0;border-bottom:1px solid var(--stone);
-  text-decoration:none;
-  transition:padding .3s;
-}
-.news-item:hover{padding-left:12px;}
-.news-date{
-  font-family:'Cormorant Garamond',serif;
-  font-size:13px;color:var(--taupe);letter-spacing:.08em;
-  white-space:nowrap;min-width:100px;
-}
-.news-cat{
-  font-size:10px;letter-spacing:.2em;
-  color:var(--accent);text-transform:uppercase;
-  border:1px solid var(--accent);padding:2px 8px;
-  min-width:70px;text-align:center;
-}
-.news-title{font-size:14px;color:var(--text-dark);letter-spacing:.05em;}
-.news-arrow{margin-left:auto;font-size:12px;color:var(--taupe);font-family:'Cormorant Garamond',serif;}
+.news-list{border-top:1px solid var(--mid-gray);margin-bottom:40px;}
+.news-item{display:flex;align-items:baseline;gap:24px;padding:20px 0;border-bottom:1px solid var(--light-gray);text-decoration:none;transition:opacity .2s;}
+.news-item:hover{opacity:.65;}
+.news-date{font-size:13px;color:var(--text-light);letter-spacing:.04em;min-width:88px;white-space:nowrap;}
+.news-tag{font-size:10px;letter-spacing:.08em;padding:2px 10px;border:1px solid var(--mid-gray);color:var(--text-light);white-space:nowrap;min-width:60px;text-align:center;}
+.施工事例{border-color:var(--accent)!important;color:var(--accent)!important;}
+.採用{border-color:#7a9e7e!important;color:#7a9e7e!important;}
+.news-title-text{font-size:14px;color:var(--text-dark);letter-spacing:.04em;}
+.news-btn-wrap{text-align:center;}
+.news-btn{display:inline-block;border:1px solid var(--mid-gray);padding:13px 48px;font-size:13px;letter-spacing:.1em;color:var(--text-mid);text-decoration:none;transition:background .3s,color .3s,border-color .3s;}
+.news-btn:hover{background:var(--text-dark);color:var(--white);border-color:var(--text-dark);}
 
 /* ======== FOOTER ======== */
-footer{background:var(--charcoal);padding:80px 0 40px;}
-.footer-top{
-  display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;
-  gap:60px;padding-bottom:60px;
-  border-bottom:1px solid rgba(255,255,255,.06);margin-bottom:40px;
-}
-.footer-logo{
-  font-family:'Cormorant Garamond',serif;
-  font-size:20px;letter-spacing:.2em;color:var(--white);
-  display:block;margin-bottom:16px;text-decoration:none;
-}
-.footer-tagline{font-size:12px;color:rgba(255,255,255,.3);line-height:2;letter-spacing:.06em;}
-.footer-nav-head{
-  font-size:10px;letter-spacing:.25em;text-transform:uppercase;
-  color:rgba(255,255,255,.3);margin-bottom:20px;
-}
+footer{background:var(--text-dark);padding:60px 0 30px;}
+.footer-top{max-width:1000px;margin:0 auto;padding:0 40px 44px;border-bottom:1px solid rgba(255,255,255,.07);margin-bottom:22px;display:grid;grid-template-columns:1fr 1fr;gap:60px;}
+.footer-logo-ja{font-family:'Noto Serif JP',serif;font-size:20px;color:var(--white);letter-spacing:.12em;display:block;margin-bottom:4px;}
+.footer-logo-en{font-size:9px;letter-spacing:.22em;color:rgba(255,255,255,.28);text-transform:uppercase;}
+.footer-address{font-size:12px;color:rgba(255,255,255,.38);line-height:2.3;margin-top:20px;letter-spacing:.04em;}
+.footer-nav-wrap{display:grid;grid-template-columns:1fr 1fr;gap:20px;padding-top:8px;}
+.footer-nav-title{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.22);margin-bottom:14px;}
 .footer-nav-list{list-style:none;}
-.footer-nav-list li{margin-bottom:12px;}
-.footer-nav-list a{
-  font-size:13px;color:rgba(255,255,255,.5);text-decoration:none;
-  transition:color .3s;letter-spacing:.05em;
-}
-.footer-nav-list a:hover{color:rgba(255,255,255,.9);}
-.footer-bottom{
-  display:flex;justify-content:space-between;align-items:center;
-}
-.footer-copy{font-size:11px;color:rgba(255,255,255,.2);letter-spacing:.08em;}
-.footer-links{display:flex;gap:24px;}
-.footer-links a{font-size:11px;color:rgba(255,255,255,.25);text-decoration:none;transition:color .3s;}
-.footer-links a:hover{color:rgba(255,255,255,.6);}
+.footer-nav-list li{margin-bottom:10px;}
+.footer-nav-list a{font-size:13px;color:rgba(255,255,255,.42);text-decoration:none;letter-spacing:.04em;transition:color .25s;}
+.footer-nav-list a:hover{color:rgba(255,255,255,.85);}
+.footer-copy{max-width:1000px;margin:0 auto;padding:0 40px;font-size:11px;color:rgba(255,255,255,.18);letter-spacing:.06em;}
 
-/* ======== MOBILE ======== */
-@media(max-width:900px){
-  .header{padding:20px 24px;}
-  .header.scrolled{padding:14px 24px;}
-  .nav{display:none;}
-  .hamburger{display:flex;}
-  .hero-content{padding:0 24px 60px;}
-  .container{padding:0 24px;}
-  section{padding:80px 0;}
-  .about-inner,.contact-inner,.testimonial-inner{grid-template-columns:1fr;gap:50px;}
-  .about-img-sub{display:none;}
-  .works-grid{grid-template-columns:1fr 1fr;grid-template-rows:auto;}
-  .work-item:nth-child(n){grid-column:auto;grid-row:auto;}
-  .features-grid{grid-template-columns:1fr;}
-  .process-list{grid-template-columns:1fr 1fr;gap:40px;}
-  .process-list::before{display:none;}
-  .footer-top{grid-template-columns:1fr 1fr;gap:40px;}
-  .news-item{flex-wrap:wrap;gap:10px;}
-}
-@media(max-width:480px){
-  .hero-title{font-size:42px;}
-  .hero-actions{flex-direction:column;align-items:flex-start;}
-  .works-grid{grid-template-columns:1fr;}
-  .process-list{grid-template-columns:1fr;}
-  .about-num{gap:24px;}
-  .footer-top{grid-template-columns:1fr;}
-  .footer-bottom{flex-direction:column;gap:16px;text-align:center;}
+@media(max-width:768px){
+  .header{padding:0 20px;}
+  .nav{gap:16px;}
+  .nav a{font-size:11px;}
+  .container{padding:0 20px;}
+  section{padding:70px 0;}
+  .philosophy-grid,.people-grid,.service-grid{grid-template-columns:1fr;}
+  .commitment-inner{grid-template-columns:1fr;gap:40px;}
+  .footer-top{grid-template-columns:1fr;gap:36px;}
+  .news-item{flex-wrap:wrap;gap:8px;}
 }
 </style>
 </head>
 <body>
 
 <!-- HEADER -->
-<header class="header" id="mainHeader">
-  <a href="#" class="logo">Mizukami Kogei</a>
-  <nav class="nav">
-    <a href="#about">About</a>
-    <a href="#works">Works</a>
-    <a href="#process">Process</a>
-    <a href="#news">News</a>
-    <a href="#contact" class="nav-cta">Contact</a>
-  </nav>
-  <div class="hamburger" id="hamburger">
-    <span></span><span></span><span></span>
+<header class="header">
+  <div class="logo-wrap">
+    <span class="logo-ja">水上工芸</span>
+    <span class="logo-en">MIZUKAMI KOUGEI</span>
   </div>
+  <nav class="nav">
+    <a href="#service">会社情報</a>
+    <a href="#works">施工事例</a>
+    <a href="#recruit">採用情報</a>
+    <a href="#news">社長ブログ</a>
+  </nav>
 </header>
 
 <!-- HERO -->
 <section class="hero">
-  <div class="hero-bg"></div>
-  <div class="hero-light"></div>
-  <div class="hero-grain"></div>
-  <div class="hero-content">
-    <span class="hero-eyebrow">Est. 1972 — Handcrafted Furniture</span>
-    <h1 class="hero-title">Crafted<br>with Soul.</h1>
-    <span class="hero-title-ja">職人の技が宿る、上質な家具</span>
-    <p class="hero-desc">半世紀にわたり、素材と向き合い、手で考え続けてきた私たちの家具。それは、あなたの暮らしに静かに溶け込み、時を経てなお美しさを放ち続けます。</p>
-    <div class="hero-actions">
-      <a href="#works" class="btn-main">作品を見る</a>
-      <a href="#about" class="btn-text">私たちについて</a>
-    </div>
+  <div class="hero-inner">
+    <h1 class="hero-title">空間に、想いを刻む</h1>
+    <p class="hero-sub">内装施工のプロフェッショナル集団</p>
   </div>
-  <div class="hero-scroll-indicator">
-    <div class="scroll-bar"></div>
-    <span>Scroll</span>
+  <div class="hero-note">※実際の施工写真またはイメージ画像</div>
+</section>
+
+<!-- PHILOSOPHY -->
+<section class="philosophy">
+  <div class="container">
+    <span class="sec-label reveal">PHILOSOPHY</span>
+    <h2 class="sec-title reveal d1">私たちの想い</h2>
+    <div class="philosophy-grid">
+      <div class="phil-card reveal">
+        <div class="phil-icon">ICON</div>
+        <div class="phil-en">VISION</div>
+        <div class="phil-title">ビジョン</div>
+        <div class="phil-body">空間づくりを通じて、人々の暮らしと働く場所に感動を届ける</div>
+      </div>
+      <div class="phil-card reveal d1">
+        <div class="phil-icon">ICON</div>
+        <div class="phil-en">MISSION</div>
+        <div class="phil-title">ミッション</div>
+        <div class="phil-body">確かな技術と誠実な姿勢で、お客様の理想を形にする</div>
+      </div>
+      <div class="phil-card reveal d2">
+        <div class="phil-icon">ICON</div>
+        <div class="phil-en">VALUE</div>
+        <div class="phil-title">バリュー</div>
+        <div class="phil-body">妥協なき品質、真摯なコミュニケーション、継続的な成長</div>
+      </div>
+    </div>
   </div>
 </section>
 
-<!-- ABOUT -->
-<section class="about" id="about">
+<!-- COMMITMENT -->
+<section class="commitment">
   <div class="container">
-    <div class="about-inner">
-      <div class="about-img-wrap">
-        <div class="about-img-main reveal-left"></div>
-        <div class="about-img-sub reveal"></div>
-      </div>
+    <span class="sec-label reveal">COMMITMENT</span>
+    <h2 class="sec-title reveal d1">道具へのこだわり</h2>
+    <div class="commitment-inner">
+      <div class="commit-img reveal">道具・作業風景の写真</div>
       <div>
-        <span class="sec-label reveal">About Us</span>
-        <h2 class="sec-title-ja reveal d1">創業から半世紀、<br>変わらぬ誠実さで。</h2>
-        <p class="sec-body reveal d2">1972年の創業以来、私たち水上工芸は「本当に良いものを、真剣に作る」という一点に集中してきました。流行に流されず、素材の声に耳を傾け、一脚一脚に魂を込める。それが私たちの家具づくりです。</p>
-        <p class="sec-body reveal d3" style="margin-top:20px;">国産の厳選木材を使い、熟練職人が一つひとつ手仕事で仕上げる工程は、今も変わりません。大量生産では生まれない、深みと温かさがあります。</p>
-        <div class="about-num reveal d4">
-          <div class="about-num-item">
-            <div class="about-num-val">50<span class="about-num-unit">+</span></div>
-            <div class="about-num-label">Years of Craft</div>
-          </div>
-          <div class="about-num-item">
-            <div class="about-num-val">12</div>
-            <div class="about-num-label">Master Craftsmen</div>
-          </div>
-          <div class="about-num-item">
-            <div class="about-num-val">3K<span class="about-num-unit">+</span></div>
-            <div class="about-num-label">Works Delivered</div>
-          </div>
-        </div>
+        <span class="commit-sub reveal">COMMITMENT</span>
+        <h3 class="commit-h reveal d1">職人の手から生まれる品質</h3>
+        <p class="commit-p reveal d2">私たちは道具を単なる作業器具とは考えていません。職人の手の延長として、想いを形にするパートナーです。</p>
+        <p class="commit-p reveal d2">長年使い込んだ鉋、繊細な作業に欠かせない墨壺。一つひとつの道具に愛着を持ち、日々の手入れを欠かしません。この姿勢が、細部まで妥協のない仕上がりを生み出します。</p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- WORKS -->
-<section class="works" id="works">
+<!-- PEOPLE -->
+<section class="people">
   <div class="container">
-    <div class="works-head">
-      <div>
-        <span class="sec-label reveal">Works</span>
-        <h2 class="sec-title reveal d1">作品・実績</h2>
+    <span class="sec-label reveal">PEOPLE</span>
+    <h2 class="sec-title reveal d1">水上工芸の職人たち</h2>
+    <div class="people-grid">
+      <div class="reveal">
+        <div class="people-img">スタッフ写真１</div>
+        <div class="people-meta">施工管理 / 入社12年目</div>
+        <div class="people-name">山田 太郎</div>
+        <div class="people-body">お客様の「ありがとう」が何よりのやりがいです。</div>
       </div>
-      <a href="#" class="view-all-link reveal d2">All Works</a>
-    </div>
-    <div class="works-grid">
-      <div class="work-item reveal">
-        <div class="work-img wi-1"><div class="work-img-label">Dining Table</div></div>
-        <div class="work-overlay">
-          <div class="work-info">
-            <div class="work-cat">Dining</div>
-            <div class="work-name">ウォールナット ダイニングテーブル</div>
-          </div>
-        </div>
+      <div class="reveal d1">
+        <div class="people-img">スタッフ写真２</div>
+        <div class="people-meta">内装職人 / 入社8年目</div>
+        <div class="people-name">佐藤 花子</div>
+        <div class="people-body">一つひとつの現場に、全力で向き合っています。</div>
       </div>
-      <div class="work-item reveal d1">
-        <div class="work-img wi-2"><div class="work-img-label">Sofa</div></div>
-        <div class="work-overlay">
-          <div class="work-info">
-            <div class="work-cat">Living</div>
-            <div class="work-name">オーク材 2人掛けソファ</div>
-          </div>
-        </div>
-      </div>
-      <div class="work-item reveal d1">
-        <div class="work-img wi-3"><div class="work-img-label">Chair</div></div>
-        <div class="work-overlay">
-          <div class="work-info">
-            <div class="work-cat">Chair</div>
-            <div class="work-name">アームチェア（桜材）</div>
-          </div>
-        </div>
-      </div>
-      <div class="work-item reveal d2">
-        <div class="work-img wi-4"><div class="work-img-label">Shelf</div></div>
-        <div class="work-overlay">
-          <div class="work-info">
-            <div class="work-cat">Storage</div>
-            <div class="work-name">壁面シェルフ（チェリー材）</div>
-          </div>
-        </div>
-      </div>
-      <div class="work-item reveal d3">
-        <div class="work-img wi-5"><div class="work-img-label">Bed</div></div>
-        <div class="work-overlay">
-          <div class="work-info">
-            <div class="work-cat">Bedroom</div>
-            <div class="work-name">ローベッドフレーム</div>
-          </div>
-        </div>
+      <div class="reveal d2">
+        <div class="people-img">スタッフ写真３</div>
+        <div class="people-meta">2021年入社 / 入社5年目</div>
+        <div class="people-name">鈴木 一郎</div>
+        <div class="people-body">お客様の想いを細部に落とし込む喜びを大切に。</div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- FEATURES -->
-<section class="features">
+<!-- SERVICE -->
+<section class="service" id="service">
   <div class="container">
-    <div class="features-head">
-      <span class="sec-label reveal">Our Values</span>
-      <h2 class="sec-title reveal d1">水上工芸が<br>大切にすること</h2>
-    </div>
-    <div class="features-grid">
-      <div class="feature-item reveal">
-        <div class="feature-num">01</div>
-        <div class="feature-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/>
-          </svg>
-        </div>
-        <div class="feature-title">素材への敬意</div>
-        <div class="feature-body">国産の天然木を中心に、一本一本の木が持つ表情や個性を大切にします。人工的な均質さより、自然が生み出す唯一無二の美しさを追求します。</div>
+    <span class="sec-label reveal">SERVICE</span>
+    <h2 class="sec-title reveal d1">事業内容</h2>
+    <div class="service-grid">
+      <div class="service-card reveal">
+        <div class="service-icon">ICON</div>
+        <div class="service-title">店舗内装</div>
+        <div class="service-body">飲食店、物販店、サービス店舗など、業態に合わせた最適な空間をご提案</div>
       </div>
-      <div class="feature-item reveal d1">
-        <div class="feature-num">02</div>
-        <div class="feature-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="10"/>
-            <polyline points="12 6 12 12 16 14"/>
-          </svg>
-        </div>
-        <div class="feature-title">手仕事の時間</div>
-        <div class="feature-body">急がず、丁寧に。熟練の職人が時間をかけて仕上げる工程が、家具に宿る温かさと強度を生み出します。機械では再現できない、手の感覚を信じています。</div>
+      <div class="service-card reveal d1">
+        <div class="service-icon">ICON</div>
+        <div class="service-title">オフィス内装</div>
+        <div class="service-body">働きやすさと企業イメージを両立したオフィス空間を実現</div>
       </div>
-      <div class="feature-item reveal d2">
-        <div class="feature-num">03</div>
-        <div class="feature-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/>
-            <circle cx="9" cy="7" r="4"/>
-            <path d="M23 21v-2a4 4 0 00-3-3.87"/>
-            <path d="M16 3.13a4 4 0 010 7.75"/>
-          </svg>
-        </div>
-        <div class="feature-title">オーナーとともに</div>
-        <div class="feature-body">家具は届けて終わりではありません。使い込むほどに深まる風合い、修繕やメンテナンスのサポートも含め、長いお付き合いを大切にしています。</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- PROCESS -->
-<section class="process" id="process">
-  <div class="container">
-    <div class="process-head">
-      <span class="sec-label reveal">How We Work</span>
-      <h2 class="sec-title-ja reveal d1">ご依頼から納品までの流れ</h2>
-    </div>
-    <div class="process-list">
-      <div class="process-item reveal">
-        <div class="process-circle">01</div>
-        <div class="process-title">ヒアリング・ご相談</div>
-        <div class="process-body">ご要望・お部屋の寸法・ライフスタイルについてじっくりお聞きします。オンライン・ご来店どちらでも対応します。</div>
-      </div>
-      <div class="process-item reveal d1">
-        <div class="process-circle">02</div>
-        <div class="process-title">デザイン・お見積もり</div>
-        <div class="process-body">素材・サイズ・仕上げをご提案し、図面とお見積もりをご提出します。何度でも調整可能です。</div>
-      </div>
-      <div class="process-item reveal d2">
-        <div class="process-circle">03</div>
-        <div class="process-title">製作</div>
-        <div class="process-body">ご納得いただいてから製作開始。進捗を定期的にご報告します。製作期間は内容により2〜4ヶ月が目安です。</div>
-      </div>
-      <div class="process-item reveal d3">
-        <div class="process-circle">04</div>
-        <div class="process-title">お届け・設置</div>
-        <div class="process-body">職人が直接お届けし、最適な場所への設置まで行います。アフターサポートも充実しています。</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- TESTIMONIAL -->
-<section class="testimonial">
-  <div class="container">
-    <div class="testimonial-inner">
-      <div>
-        <span class="sec-label reveal">Voice</span>
-        <h2 class="sec-title-ja reveal d1">お客様の声</h2>
-        <p class="sec-body reveal d2">実際にご購入いただいたお客様から寄せられた声の一部をご紹介します。</p>
-      </div>
-      <div class="testimonial-list">
-        <div class="testimonial-item reveal">
-          <div class="testimonial-quote">「10年使っても飽きがこず、むしろ味が増しています。購入時から変わらず相談に乗ってもらえるのも安心です。」</div>
-          <div class="testimonial-meta">M.K. 様 ／ ダイニングテーブルご購入 （2014年）</div>
-        </div>
-        <div class="testimonial-item reveal d1">
-          <div class="testimonial-quote">「新居に合わせてフルオーダーしました。細かな要望にも丁寧に対応いただき、思い描いた通りの空間になりました。」</div>
-          <div class="testimonial-meta">A.T. 様 ／ リビング家具一式ご購入 （2022年）</div>
-        </div>
-        <div class="testimonial-item reveal d2">
-          <div class="testimonial-quote">「女性一人でのオーダーでしたが、押しつけがなく相談しやすかった。届いた椅子は何より座り心地が最高です。」</div>
-          <div class="testimonial-meta">Y.N. 様 ／ ダイニングチェアご購入 （2023年）</div>
-        </div>
+      <div class="service-card reveal d2">
+        <div class="service-icon">ICON</div>
+        <div class="service-title">商業施設</div>
+        <div class="service-body">大規模商業施設への内装工事も豊富な実績</div>
       </div>
     </div>
   </div>
@@ -715,160 +270,70 @@ footer{background:var(--charcoal);padding:80px 0 40px;}
 <!-- NEWS -->
 <section class="news" id="news">
   <div class="container">
-    <div class="news-head">
-      <div>
-        <span class="sec-label reveal">News</span>
-        <h2 class="sec-title reveal d1">お知らせ</h2>
-      </div>
-      <a href="#" class="view-all-link reveal d2">All News</a>
-    </div>
-    <div class="news-list">
-      <a href="#" class="news-item reveal">
-        <span class="news-date">2026.04.10</span>
-        <span class="news-cat">Event</span>
-        <span class="news-title">ショールームにて春の家具展示会を開催します（4/25〜5/5）</span>
-        <span class="news-arrow">→</span>
+    <span class="sec-label reveal">NEWS</span>
+    <h2 class="sec-title reveal d1">お知らせ</h2>
+    <div class="news-list reveal d1">
+      <a href="#" class="news-item">
+        <span class="news-date">2025.02.20</span>
+        <span class="news-tag">お知らせ</span>
+        <span class="news-title-text">ホームページをリニューアルしました</span>
       </a>
-      <a href="#" class="news-item reveal d1">
-        <span class="news-date">2026.03.15</span>
-        <span class="news-cat">Info</span>
-        <span class="news-title">2026年度の受注受付を開始いたしました</span>
-        <span class="news-arrow">→</span>
+      <a href="#" class="news-item">
+        <span class="news-date">2025.02.15</span>
+        <span class="news-tag 施工事例">施工事例</span>
+        <span class="news-title-text">渋谷区カフェ「〇〇」様の施工事例を追加しました</span>
       </a>
-      <a href="#" class="news-item reveal d2">
-        <span class="news-date">2026.02.01</span>
-        <span class="news-cat">Press</span>
-        <span class="news-title">インテリア雑誌「CONFORT」2月号に掲載されました</span>
-        <span class="news-arrow">→</span>
+      <a href="#" class="news-item">
+        <span class="news-date">2025.02.01</span>
+        <span class="news-tag 採用">採用</span>
+        <span class="news-title-text">2025年度 新卒採用エントリー受付を開始しました</span>
       </a>
-      <a href="#" class="news-item reveal d3">
-        <span class="news-date">2026.01.10</span>
-        <span class="news-cat">Info</span>
-        <span class="news-title">年末年始休業のご案内（2025年12月28日〜2026年1月6日）</span>
-        <span class="news-arrow">→</span>
+      <a href="#" class="news-item">
+        <span class="news-date">2025.01.20</span>
+        <span class="news-tag">お知らせ</span>
+        <span class="news-title-text">年末年始休業のお知らせ</span>
       </a>
     </div>
-  </div>
-</section>
-
-<!-- CONTACT -->
-<section class="contact" id="contact">
-  <div class="container">
-    <div class="contact-inner">
-      <div>
-        <span class="sec-label reveal">Contact</span>
-        <h2 class="sec-title-ja reveal d1">お問い合わせ</h2>
-        <p class="contact-desc reveal d2">ご相談・お見積もりはすべて無料です。まずはお気軽にお声がけください。フォームからのお問い合わせは、2営業日以内にご返信いたします。</p>
-        <div class="reveal d3">
-          <div class="contact-info-item">
-            <svg class="contact-info-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.32.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1C10.29 21 3 13.71 3 4.5c0-.55.45-1 1-1H7.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.23 1.01L6.6 10.8z"/>
-            </svg>
-            <div>
-              <div class="contact-info-label">Tel</div>
-              <div class="contact-info-val">0X0-XXXX-XXXX（平日 9:00〜17:00）</div>
-            </div>
-          </div>
-          <div class="contact-info-item">
-            <svg class="contact-info-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/>
-              <circle cx="12" cy="10" r="3"/>
-            </svg>
-            <div>
-              <div class="contact-info-label">Showroom</div>
-              <div class="contact-info-val">〒XXX-XXXX ○○県○○市○○町1-2-3<br><span style="font-size:12px;color:var(--taupe);">営業時間 11:00〜18:00 ／ 定休：月・火</span></div>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="contact-form reveal d1">
-        <div class="form-field">
-          <label>お名前 *</label>
-          <input type="text" placeholder="山田 花子">
-        </div>
-        <div class="form-field">
-          <label>メールアドレス *</label>
-          <input type="email" placeholder="example@email.com">
-        </div>
-        <div class="form-field">
-          <label>お問い合わせ種別</label>
-          <select>
-            <option>オーダー家具のご相談</option>
-            <option>既製品について</option>
-            <option>ショールームのご予約</option>
-            <option>その他</option>
-          </select>
-        </div>
-        <div class="form-field">
-          <label>メッセージ</label>
-          <textarea placeholder="ご要望・ご質問などをご記入ください。"></textarea>
-        </div>
-        <button class="form-submit">Send Message</button>
-        <p style="font-size:11px;color:var(--text-light);margin-top:14px;letter-spacing:.05em;">※このフォームはデモ表示です</p>
-      </div>
+    <div class="news-btn-wrap reveal d2">
+      <a href="#" class="news-btn">お知らせ一覧を見る</a>
     </div>
   </div>
 </section>
 
 <!-- FOOTER -->
 <footer>
-  <div class="container">
-    <div class="footer-top">
+  <div class="footer-top">
+    <div>
+      <span class="footer-logo-ja">水上工芸</span>
+      <span class="footer-logo-en">MIZUKAMI KOUGEI</span>
+      <p class="footer-address">〒000-0000<br>東京都○○区○○町00-0-0<br>TEL：03-XXXX-XXXX</p>
+    </div>
+    <div class="footer-nav-wrap">
       <div>
-        <a href="#" class="footer-logo">Mizukami Kogei</a>
-        <p class="footer-tagline">職人の技が宿る、<br>上質な家具をお届けします。<br>1972年創業。</p>
-      </div>
-      <div>
-        <p class="footer-nav-head">Works</p>
+        <p class="footer-nav-title">Company</p>
         <ul class="footer-nav-list">
-          <li><a href="#">ダイニング</a></li>
-          <li><a href="#">リビング</a></li>
-          <li><a href="#">チェア</a></li>
-          <li><a href="#">ベッドルーム</a></li>
-          <li><a href="#">収納</a></li>
+          <li><a href="#">会社情報</a></li>
+          <li><a href="#">施工事例</a></li>
+          <li><a href="#">社員ブログ</a></li>
         </ul>
       </div>
       <div>
-        <p class="footer-nav-head">Company</p>
+        <p class="footer-nav-title">Support</p>
         <ul class="footer-nav-list">
-          <li><a href="#">About</a></li>
-          <li><a href="#">Process</a></li>
-          <li><a href="#">Showroom</a></li>
-          <li><a href="#">News</a></li>
-        </ul>
-      </div>
-      <div>
-        <p class="footer-nav-head">Support</p>
-        <ul class="footer-nav-list">
-          <li><a href="#">Contact</a></li>
-          <li><a href="#">よくある質問</a></li>
-          <li><a href="#">アフターケア</a></li>
+          <li><a href="#">採用情報</a></li>
           <li><a href="#">プライバシーポリシー</a></li>
         </ul>
       </div>
     </div>
-    <div class="footer-bottom">
-      <p class="footer-copy">&copy; 2026 水上工芸. All Rights Reserved.</p>
-      <div class="footer-links">
-        <a href="#">Privacy Policy</a>
-        <a href="#">Sitemap</a>
-      </div>
-    </div>
   </div>
+  <p class="footer-copy">©2025 Mizukami Kougei Co., Ltd. All Rights Reserved.</p>
 </footer>
 
 <script>
-// Header scroll
-const header = document.getElementById('mainHeader');
-window.addEventListener('scroll', () => {
-  header.classList.toggle('scrolled', window.scrollY > 60);
-});
-
-// Reveal
 const observer = new IntersectionObserver(entries => {
   entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
-}, { threshold: .12, rootMargin: '0px 0px -40px 0px' });
-document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach(el => observer.observe(el));
+}, { threshold: .1, rootMargin: '0px 0px -30px 0px' });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 </script>
 </body>
 </html>
